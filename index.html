@@ -4,43 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greg Counter</title>
+<meta name="claude:search" content="A simple click counter headed 'Greg peeked'. Each click of the big button adds one to the large number in the middle. Bold yellow page with chunky black type, like a tally clicker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
 <style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: system-ui, sans-serif;
-    background: #f4f4f5;
-    color: #18181b;
-  }
-  h1 { margin: 0 0 1rem; font-size: 2.5rem; }
-  #count { font-size: 6rem; font-weight: 700; margin: 0 0 1.5rem; }
-  button {
-    font-size: 1.5rem;
-    padding: 0.75rem 2.5rem;
-    border: none;
-    border-radius: 999px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
-  }
-  button:active { transform: scale(0.96); }
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a10);--ink:light-dark(#111,#ffd23f);--btn:light-dark(#111,#ffd23f);--btnInk:light-dark(#ffd23f,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;text-align:center}
+h1{margin:0;font-size:clamp(32px,8vw,52px);font-weight:800;line-height:1.05}
+#count{font-size:clamp(120px,35vw,260px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+button{font:500 22px Rubik,system-ui,sans-serif;min-height:56px;padding:12px 48px;border:0;border-radius:999px;background:var(--btn);color:var(--btnInk);cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>
   <h1>Greg peeked</h1>
-  <div id="count">0</div>
-  <button id="btn">Click</button>
+  <div id="count" aria-live="polite">0</div>
+  <button id="btn" type="button">Click</button>
 <script>
+{
   let count = 0;
-  const countEl = document.getElementById('count');
+  const el = document.getElementById('count');
   document.getElementById('btn').addEventListener('click', () => {
     count++;
-    countEl.textContent = count;
+    el.textContent = count;
   });
+}
 </script>
 </body>
 </html>
